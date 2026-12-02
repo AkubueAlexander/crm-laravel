@@ -5,10 +5,7 @@ namespace App\Domain\Quotes;
 use App\Models\Product;
 use Illuminate\Validation\Rule;
 
-/**
- * Single source of truth for quote input rules. Used by the HTTP Form Request (fast,
- * field-keyed 422s at the edge) and by SaveQuoteAction (the real boundary, blueprint 2.4).
- */
+
 final class QuoteRules
 {
     /** @return array<string, mixed> */

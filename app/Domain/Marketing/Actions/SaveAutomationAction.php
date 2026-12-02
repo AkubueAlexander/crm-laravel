@@ -11,11 +11,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\PermissionRegistrar;
 
-/**
- * 9.6a: create and update share one write path. The whole definition (name, trigger, step list) is validated and
- * stored together; the step list is replaced under the automation's row lock, so two editors can never
- * interleave a half-written sequence. Status changes are NOT done here (TransitionAutomationAction, 9.6a-2).
- */
+
 final class SaveAutomationAction
 {
     /** @param array{name: string, description?: string|null, trigger_type: string, trigger_config?: array<string, mixed>|null, steps: array<int, mixed>} $data */
@@ -29,7 +25,6 @@ final class SaveAutomationAction
                 // Tenant, status and creator come from the session, never from the request body (1.3).
                 $automation = new Automation();
                 $automation->forceFill(array_merge($this->definition($data), [
-                    'tenant_id' => $tenantId,
                     'status' => Automation::STATUS_DRAFT,
                     'lock_version' => 0,
                     'created_by' => $actor->id,

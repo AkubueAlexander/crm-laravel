@@ -5,7 +5,7 @@ import { automationCatalogSchema, type AutomationCatalogResponse } from '../sche
 
 export const automationCatalogKey = (tenantId: unknown) => ['automations', tenantId, 'catalog'] as const;
 
-// The catalog is code on the server (AutomationDsl), so it only changes on a deploy: cache it for the session.
+
 export function useAutomationCatalog() {
     const { tenant } = useTenant();
 

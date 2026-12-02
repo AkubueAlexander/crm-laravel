@@ -9,7 +9,7 @@ use App\Http\Requests\Invoices\TransitionInvoiceRequest;
 use App\Http\Resources\InvoiceResource;
 use Illuminate\Http\JsonResponse;
 
-// {invoice} is a plain id on purpose (no route-model binding): the Action looks it up with an explicit tenant predicate.
+
 final class InvoiceLifecycleController extends Controller
 {
     public function transition(TransitionInvoiceRequest $request, int $invoice, TransitionInvoiceAction $action): JsonResponse

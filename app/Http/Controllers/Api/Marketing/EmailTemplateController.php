@@ -57,10 +57,10 @@ final class EmailTemplateController extends Controller
         return EmailTemplateResource::make($template)->response()->setStatusCode(201);
     }
 
-    public function update(SaveEmailTemplateRequest $request, int $template): EmailTemplateResource
+    public function update(SaveEmailTemplateRequest $request, int $template, UpdateEmailTemplateAction  $action): EmailTemplateResource
     {
         return EmailTemplateResource::make(
-            (new UpdateEmailTemplateAction())($this->actor(), $template, $request->validated())
+            $action($this->actor(), $template, $request->validated())
         );
     }
 
@@ -118,7 +118,6 @@ final class EmailTemplateController extends Controller
     private function find(User $actor, int $id): EmailTemplate
     {
         return EmailTemplate::query()
-            ->where('tenant_id', $actor->tenant_id)
             ->whereKey($id)
             ->firstOrFail();
     }

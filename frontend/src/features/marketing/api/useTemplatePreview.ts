@@ -13,10 +13,7 @@ const previewSchema = z.object({
 
 export type TemplatePreview = z.infer<typeof previewSchema>['data'];
 
-/**
- * Rendered by the API through the same TemplateRenderer the send job uses, so the author sees
- * exactly what recipients get. Callers pass debounced values. Never writes anything.
- */
+
 export function useTemplatePreview(subject: string, body: string) {
   const tenantId = useTenantId();
   return useQuery<TemplatePreview>({

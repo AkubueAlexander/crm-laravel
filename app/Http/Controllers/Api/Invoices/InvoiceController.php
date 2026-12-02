@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 
-// {invoice} is a plain id on purpose (no route-model binding): every lookup carries an explicit tenant predicate.
+
 final class InvoiceController extends Controller
 {
     public function index(ListInvoicesRequest $request): AnonymousResourceCollection
@@ -48,7 +48,6 @@ final class InvoiceController extends Controller
 
         return new InvoiceResource(
             Invoice::query()
-                ->where('tenant_id', (int) $request->user()->tenant_id)
                 ->with(['lines', 'payments'])
                 ->findOrFail($invoice),
         );

@@ -7,8 +7,7 @@ const optionsSchema = z.object({ data: z.array(z.object({ id: z.number(), name: 
 
 export type PickerOption = { id: number; name: string };
 
-// 9.4e: capped id+name lists for the campaign form's <select>s. Tenant-namespaced keys (1.2); the list
-// endpoints page at 15/25 rows, which is the wrong shape for a picker.
+
 function usePickerOptions(kind: 'segments' | 'email-templates', path: string) {
     const { tenant } = useTenant();
 

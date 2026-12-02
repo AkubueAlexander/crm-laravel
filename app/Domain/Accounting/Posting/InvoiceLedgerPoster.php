@@ -12,17 +12,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-/**
- * 12.3: posts invoice and payment activity to the ledger, inside the caller's transaction (same commit as the invoice
- * write). Issue: Dr Receivable / Cr Revenue / Cr Sales tax. Payment: Dr Cash / Cr Receivable. Voiding an issued invoice
- * or reversing a payment posts a reversing entry (the original is never edited). Entries carry source_type/source_id.
- *
- * Quiet by design: a tenant without the default chart codes (1000, 1100, 2200, 4000) or with one of them inactive gets
- * no postings, and a posting that fails validation is logged and skipped; the invoice workflow is never blocked by the
- * ledger. Idempotent per source (an invoice or payment is posted once). Runs without accounting.manage: the caller has
- * already passed invoices.manage and the amounts come from the server's own invoice rows. Balanced by construction:
- * revenue = total - tax. The ledger is single-currency; the invoice currency is not converted.
- */
+
 final class InvoiceLedgerPoster
 {
     public const CASH = '1000';
@@ -54,7 +44,7 @@ final class InvoiceLedgerPoster
 
     public function invoiceIssued(User $actor, Invoice $invoice): void
     {
-        $tenantId = (int) $actor->tenant_id;
+
         $total = $this->cents($invoice->total);
         $tax = $this->cents($invoice->tax_total);
         $revenue = $total - $tax;
@@ -67,8 +57,8 @@ final class InvoiceLedgerPoster
         if ($tax > 0) {
             $codes[] = self::SALES_TAX;
         }
-        $accounts = $this->accounts($tenantId, $codes);
-        if ($accounts === null || $this->hasEntry($tenantId, self::SOURCE_INVOICE, (int) $invoice->id)) {
+        $accounts = $this->accounts($codes);
+        if ($accounts === null || $this->hasEntry(self::SOURCE_INVOICE, (int) $invoice->id)) {
             return;
         }
 
@@ -86,14 +76,14 @@ final class InvoiceLedgerPoster
 
     public function paymentRecorded(User $actor, Payment $payment, Invoice $invoice): void
     {
-        $tenantId = (int) $actor->tenant_id;
+
         $amount = $this->cents($payment->amount);
         if ($amount <= 0) {
             return;
         }
 
-        $accounts = $this->accounts($tenantId, [self::CASH, self::RECEIVABLE]);
-        if ($accounts === null || $this->hasEntry($tenantId, self::SOURCE_PAYMENT, (int) $payment->id)) {
+        $accounts = $this->accounts([self::CASH, self::RECEIVABLE]);
+        if ($accounts === null || $this->hasEntry(self::SOURCE_PAYMENT, (int) $payment->id)) {
             return;
         }
 
@@ -118,10 +108,8 @@ final class InvoiceLedgerPoster
 
     private function reverse(User $actor, string $sourceType, int $sourceId, string $reason, string $reverseSourceType): void
     {
-        $tenantId = (int) $actor->tenant_id;
 
         $entry = JournalEntry::query()
-            ->where('tenant_id', $tenantId)
             ->where('source_type', $sourceType)
             ->where('source_id', $sourceId)
             ->whereNull('reverses_entry_id')
@@ -130,13 +118,12 @@ final class InvoiceLedgerPoster
             return;
         }
 
-        $already = JournalEntry::query()->where('tenant_id', $tenantId)->where('reverses_entry_id', $entry->id)->exists();
+        $already = JournalEntry::query()->where('reverses_entry_id', $entry->id)->exists();
         if ($already) {
             return;
         }
 
         $lines = JournalLine::query()
-            ->where('tenant_id', $tenantId)
             ->where('journal_entry_id', $entry->id)
             ->orderBy('position')
             ->orderBy('id')
@@ -162,10 +149,9 @@ final class InvoiceLedgerPoster
         }
     }
 
-    private function hasEntry(int $tenantId, string $sourceType, int $sourceId): bool
+    private function hasEntry(string $sourceType, int $sourceId): bool
     {
         return JournalEntry::query()
-            ->where('tenant_id', $tenantId)
             ->where('source_type', $sourceType)
             ->where('source_id', $sourceId)
             ->whereNull('reverses_entry_id')
@@ -177,10 +163,9 @@ final class InvoiceLedgerPoster
      *
      * @return array<string, int>|null code => account id, or null when any code is missing or inactive
      */
-    private function accounts(int $tenantId, array $codes): ?array
+    private function accounts(array $codes): ?array
     {
         $found = LedgerAccount::query()
-            ->where('tenant_id', $tenantId)
             ->whereIn('code', $codes)
             ->where('is_active', true)
             ->pluck('id', 'code')

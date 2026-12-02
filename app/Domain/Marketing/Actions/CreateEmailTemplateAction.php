@@ -24,9 +24,7 @@ final class CreateEmailTemplateAction
         try {
             return DB::transaction(function () use ($actor, $name, $subject, $body): EmailTemplate {
                 $template = new EmailTemplate();
-                // Tenant comes from the actor, never from the request (1.3).
                 $template->forceFill([
-                    'tenant_id' => $actor->tenant_id,
                     'name' => $name,
                     'subject' => $subject,
                     'body' => $body,
@@ -41,7 +39,6 @@ final class CreateEmailTemplateAction
     }
 
     /**
-     * Server-side re-validation (2.4): the FormRequest is not the only caller of this Action.
      *
      * @param  array<string, mixed>  $data
      * @return array{0: string, 1: string, 2: string}

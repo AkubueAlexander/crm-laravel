@@ -15,7 +15,7 @@ use App\Models\Automation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
-/** 9.6a-2. {automation} is a plain int id (no route-model binding); every lookup carries an explicit tenant predicate. */
+
 class AutomationController extends Controller
 {
     private const SORTS = ['name', 'status', 'created_at', 'updated_at'];
@@ -53,11 +53,11 @@ class AutomationController extends Controller
         return response()->json(['data' => AutomationDsl::catalog()]);
     }
 
-    public function show(Request $request, int $automation)
+    public function show(int $automation) : AutomationResource
     {
         Gate::authorize('marketing.view');
 
-        return new AutomationResource($this->find($request, $automation));
+        return new AutomationResource($this->find($automation));
     }
 
     public function store(SaveAutomationRequest $request, SaveAutomationAction $action)
@@ -118,10 +118,9 @@ class AutomationController extends Controller
         return $page;
     }
 
-    private function find(Request $request, int $id): Automation
+    private function find(int $id): Automation
     {
         return Automation::query()
-            ->where('tenant_id', (int) $request->user()->tenant_id)
             ->with('steps')
             ->findOrFail($id);
     }

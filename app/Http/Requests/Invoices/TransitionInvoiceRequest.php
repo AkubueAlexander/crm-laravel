@@ -6,10 +6,7 @@ use App\Models\Invoice;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * Shape check only. Whether the move is legal and whether a note is required is decided by
- * TransitionInvoiceAction, which re-checks everything (2.4).
- */
+
 class TransitionInvoiceRequest extends FormRequest
 {
     public function authorize(): bool

@@ -24,8 +24,7 @@ function when(value: string | null | undefined): string {
     return Number.isNaN(d.getTime()) ? value : d.toLocaleString();
 }
 
-// 10.4c: status actions. Buttons mirror the server's transition map and the invoices.manage permission; the
-// server re-checks everything and answers a stale lock_version with 409 + the current invoice.
+
 function InvoiceWorkflowBar({ invoice }: { invoice: Invoice }) {
     const canManage = usePermission('invoices.manage');
     const transition = useTransitionInvoice();

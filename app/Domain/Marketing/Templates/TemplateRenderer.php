@@ -6,14 +6,7 @@ namespace App\Domain\Marketing\Templates;
 
 use Illuminate\Support\Str;
 
-/**
- * Renders a template's Markdown + subject for one recipient. The editor preview (9.3) and the
- * send job (9.4) both call this, so what the author previews is what recipients get.
- *
- * Safety: raw HTML in the Markdown is stripped and unsafe link schemes are dropped. Variables are
- * substituted AFTER Markdown rendering (so a contact name cannot inject Markdown) and HTML-escaped
- * in the body. Subject values lose line breaks (no header injection). Unknown variables render empty.
- */
+
 final class TemplateRenderer
 {
     /**

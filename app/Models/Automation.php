@@ -7,10 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * 9.6: a drip sequence (trigger -> ordered steps). Status, trigger and lock_version are never mass-assigned:
- * Actions validate with AutomationDsl and forceFill.
- */
+
 class Automation extends Model
 {
     use BelongsToTenant;

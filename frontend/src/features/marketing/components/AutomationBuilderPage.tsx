@@ -69,7 +69,6 @@ export function AutomationBuilderPage({ automationId }: Props) {
 
     return (
         <AutomationBuilderForm
-            // Remount when the server copy changes (a save bumps lock_version), so the form never shows stale defaults.
             key={`${automationId ?? 'new'}-${automationQuery.data?.lock_version ?? 0}`}
             automationId={automationId}
             automation={automationQuery.data ?? null}

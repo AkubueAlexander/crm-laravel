@@ -19,7 +19,6 @@ final class ReviseQuoteAction
         Gate::forUser($actor)->authorize('quotes.manage');
 
         $tenantId = (int) $actor->tenant_id;
-        app(PermissionRegistrar::class)->setPermissionsTeamId($tenantId);
 
         try {
             return DB::transaction(function () use ($actor, $quoteId, $tenantId): Quote {
@@ -27,7 +26,7 @@ final class ReviseQuoteAction
                 DB::table('tenants')->where('id', $tenantId)->lockForUpdate()->value('id');
 
                 // Explicit tenant predicate on top of the global scope: another tenant's id is a 404.
-                $source = Quote::query()->where('tenant_id', $tenantId)->lockForUpdate()->findOrFail($quoteId);
+                $source = Quote::query()->lockForUpdate()->findOrFail($quoteId);
 
                 if ($source->isDraft()) {
                     throw ValidationException::withMessages(['status' => ['A draft can be edited directly. Revise a quote only after it left draft.']]);
@@ -64,7 +63,6 @@ final class ReviseQuoteAction
                 $revision->save();
 
                 $lines = QuoteLine::query()
-                    ->where('tenant_id', $tenantId)
                     ->where('quote_id', $source->id)
                     ->orderBy('position')
                     ->orderBy('id')

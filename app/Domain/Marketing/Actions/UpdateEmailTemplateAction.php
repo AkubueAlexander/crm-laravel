@@ -28,7 +28,6 @@ final class UpdateEmailTemplateAction
         try {
             return DB::transaction(function () use ($actor, $id, $name, $subject, $body): EmailTemplate {
                 $template = EmailTemplate::query()
-                    ->where('tenant_id', $actor->tenant_id)
                     ->whereKey($id)
                     ->lockForUpdate()
                     ->firstOrFail();

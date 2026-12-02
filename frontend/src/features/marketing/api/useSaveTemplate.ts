@@ -5,8 +5,6 @@ import { templatesListKey } from '@/features/marketing/api/useTemplates';
 import { emailTemplateDetailSchema } from '@/features/marketing/schemas/template';
 import type { TemplatePayload } from '@/features/marketing/schemas/templateForm';
 
-// Not optimistic: a save can legitimately fail with 422 (name taken, unknown variable), so the UI
-// waits for the real response. Updates are last-write-wins, like segments.
 
 export function useCreateTemplate() {
   const queryClient = useQueryClient();

@@ -24,8 +24,7 @@ function blankPayment(balance: string): PaymentFormValues {
     return { amount: balance, method: 'bank_transfer', paid_on: todayIso(), reference: '', note: '' };
 }
 
-// 10.6c: payments on an invoice. Buttons mirror invoices.manage and the invoice status; the server re-checks
-// everything (overpayment, status, double reversal) and answers with 422 field errors that are shown inline.
+
 export function PaymentsSection({ invoice }: { invoice: Invoice }) {
     const canManage = usePermission('invoices.manage');
     const record = useRecordPayment();

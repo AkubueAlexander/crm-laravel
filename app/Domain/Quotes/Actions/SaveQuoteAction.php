@@ -5,6 +5,8 @@ namespace App\Domain\Quotes\Actions;
 use App\Domain\Quotes\QuoteRules;
 use App\Domain\Quotes\QuoteTotals;
 use App\Domain\Tenant\TenantContext;
+use App\Models\Account;
+use App\Models\Contact;
 use App\Models\Product;
 use App\Models\Quote;
 use App\Models\QuoteLine;
@@ -12,9 +14,9 @@ use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use App\Models\ProductVariant;
 
 final class SaveQuoteAction
 {
@@ -22,36 +24,34 @@ final class SaveQuoteAction
     {
         Gate::forUser($actor)->authorize('quotes.manage');
 
-        $tenantId = (int) $actor->tenant_id;
+        $tenantId = (int) TenantContext::id();
 
-        // Ensure the authenticated user and resolved tenant context agree.
         if (
             $tenantId <= 0 ||
-            ! TenantContext::hasTenant() ||
-            (int) TenantContext::id() !== $tenantId
+            !TenantContext::hasTenant() ||
+            (int)TenantContext::id() !== $tenantId
         ) {
             throw ValidationException::withMessages([
                 'tenant' => ['A valid tenant context is required.'],
             ]);
         }
 
-        // Re-validate here: the Form Request is UX, this is the boundary (2.4).
         $data = Validator::make($data, QuoteRules::all())->validate();
 
         $lines = array_values($data['lines']);
 
         $accountId = isset($data['account_id'])
-            ? (int) $data['account_id']
+            ? (int)$data['account_id']
             : null;
 
         $contactId = isset($data['contact_id'])
-            ? (int) $data['contact_id']
+            ? (int)$data['contact_id']
             : null;
 
-        $this->assertOwned($accountId, $contactId, $tenantId);
+        $this->assertOwned($accountId, $contactId);
 
         $totals = QuoteTotals::compute(
-            $this->resolveLines($lines, $tenantId)
+            $this->resolveLines($lines)
         );
 
         try {
@@ -78,14 +78,14 @@ final class SaveQuoteAction
                     }
 
                     // Include soft-deleted quotes so sequence numbers are never reused.
-                    $seq = (int) DB::table('quotes')
+                    $seq = (int)DB::table('quotes')
                             ->where('tenant_id', $tenantId)
                             ->max('quote_seq') + 1;
 
                     $quote = (new Quote())->forceFill([
                         'quote_seq' => $seq,
-                        'quote_number' => 'Q-'.str_pad(
-                                (string) $seq,
+                        'quote_number' => 'Q-' . str_pad(
+                                (string)$seq,
                                 5,
                                 '0',
                                 STR_PAD_LEFT
@@ -100,18 +100,18 @@ final class SaveQuoteAction
                         ->lockForUpdate()
                         ->findOrFail($quoteId);
 
-                    if (! $quote->isDraft()) {
+                    if (!$quote->isDraft()) {
                         throw ValidationException::withMessages([
                             'status' => ['Only draft quotes can be edited.'],
                         ]);
                     }
                 }
 
-                $notes = trim((string) ($data['notes'] ?? ''));
-                $terms = trim((string) ($data['terms'] ?? ''));
+                $notes = trim((string)($data['notes'] ?? ''));
+                $terms = trim((string)($data['terms'] ?? ''));
 
                 $quote->forceFill([
-                    'title' => trim((string) $data['title']),
+                    'title' => trim((string)$data['title']),
                     'account_id' => $accountId,
                     'contact_id' => $contactId,
                     'currency' => $data['currency'] ?? 'USD',
@@ -123,9 +123,8 @@ final class SaveQuoteAction
                     'total' => QuoteTotals::money($totals['total_cents']),
                 ])->save();
 
-                // Replace existing lines within the current tenant.
+
                 QuoteLine::query()
-                    ->where('tenant_id', $tenantId)
                     ->where('quote_id', $quote->id)
                     ->delete();
 
@@ -139,14 +138,14 @@ final class SaveQuoteAction
                         'name' => $line['name'],
                         'description' => $line['description'],
                         'quantity' => number_format(
-                            (float) $line['quantity'],
+                            (float)$line['quantity'],
                             3,
                             '.',
                             ''
                         ),
                         'unit_price' => QuoteTotals::money($line['unit_cents']),
                         'discount_percent' => number_format(
-                            (float) $line['discount_percent'],
+                            (float)$line['discount_percent'],
                             2,
                             '.',
                             ''
@@ -172,42 +171,16 @@ final class SaveQuoteAction
         }
     }
 
-    private function assertOwned(
-        ?int $accountId,
-        ?int $contactId,
-        int $tenantId
-    ): void {
+    private function assertOwned(?int $accountId, ?int $contactId): void
+    {
         $errors = [];
 
-        $checks = [
-            'account_id' => [
-                'accounts',
-                $accountId,
-                'The selected account does not exist.',
-            ],
-            'contact_id' => [
-                'contacts',
-                $contactId,
-                'The selected contact does not exist.',
-            ],
-        ];
+        if ($accountId !== null && ! Account::query()->whereKey($accountId)->exists()) {
+            $errors['account_id'] = ['The selected account does not exist.'];
+        }
 
-        foreach ($checks as $field => [$table, $id, $message]) {
-            if ($id === null) {
-                continue;
-            }
-
-            $query = DB::table($table)
-                ->where('tenant_id', $tenantId)
-                ->where('id', $id);
-
-            if (Schema::hasColumn($table, 'deleted_at')) {
-                $query->whereNull('deleted_at');
-            }
-
-            if (! $query->exists()) {
-                $errors[$field] = [$message];
-            }
+        if ($contactId !== null && ! Contact::query()->whereKey($contactId)->exists()) {
+            $errors['contact_id'] = ['The selected contact does not exist.'];
         }
 
         if ($errors !== []) {
@@ -219,7 +192,7 @@ final class SaveQuoteAction
      * @param list<array<string, mixed>> $lines
      * @return list<array<string, mixed>>
      */
-    private function resolveLines(array $lines, int $tenantId): array
+    private function resolveLines(array $lines): array
     {
         $productIds = array_values(array_unique(array_map(
             'intval',
@@ -244,7 +217,7 @@ final class SaveQuoteAction
 
         $variants = ($variantIds === [] || $resolvedProductIds === [])
             ? collect()
-            : DB::table('product_variants')
+            : ProductVariant::query()
                 ->whereIn('id', $variantIds)
                 ->whereIn('product_id', $resolvedProductIds)
                 ->get()
@@ -254,12 +227,12 @@ final class SaveQuoteAction
         $resolvedLines = [];
 
         foreach ($lines as $i => $line) {
-            $productId = ! empty($line['product_id'])
-                ? (int) $line['product_id']
+            $productId = !empty($line['product_id'])
+                ? (int)$line['product_id']
                 : null;
 
-            $variantId = ! empty($line['variant_id'])
-                ? (int) $line['variant_id']
+            $variantId = !empty($line['variant_id'])
+                ? (int)$line['variant_id']
                 : null;
 
             $product = $productId !== null
@@ -270,7 +243,7 @@ final class SaveQuoteAction
                 ? $variants->get($variantId)
                 : null;
 
-            if ($productId !== null && ($product === null || ! $product->is_active)) {
+            if ($productId !== null && ($product === null || !$product->is_active)) {
                 $errors["lines.$i.product_id"] = [
                     'This product does not exist or is inactive.',
                 ];
@@ -283,8 +256,8 @@ final class SaveQuoteAction
                 (
                     $productId === null ||
                     $variant === null ||
-                    (int) $variant->product_id !== $productId ||
-                    ! $variant->is_active
+                    (int)$variant->product_id !== $productId ||
+                    !$variant->is_active
                 )
             ) {
                 $errors["lines.$i.variant_id"] = [
@@ -307,18 +280,18 @@ final class SaveQuoteAction
                 $sku = $variant?->sku ?? $product->sku;
 
                 $name = $variant !== null
-                    ? $product->name.' - '.$variant->name
+                    ? $product->name . ' - ' . $variant->name
                     : $product->name;
 
                 $category = $product->tax_category;
             } else {
                 $price = $explicitPrice;
                 $sku = null;
-                $name = trim((string) ($line['name'] ?? ''));
-                $category = (string) ($line['tax_category'] ?? '');
+                $name = trim((string)($line['name'] ?? ''));
+                $category = (string)($line['tax_category'] ?? '');
             }
 
-            $description = trim((string) ($line['description'] ?? ''));
+            $description = trim((string)($line['description'] ?? ''));
 
             $resolvedLines[] = [
                 'product_id' => $productId,
@@ -326,9 +299,9 @@ final class SaveQuoteAction
                 'sku' => $sku,
                 'name' => $name,
                 'description' => $description === '' ? null : $description,
-                'quantity' => (float) $line['quantity'],
-                'unit_cents' => (int) round((float) $price * 100),
-                'discount_percent' => (float) (
+                'quantity' => (float)$line['quantity'],
+                'unit_cents' => (int)round((float)$price * 100),
+                'discount_percent' => (float)(
                 ($line['discount_percent'] ?? '') === ''
                     ? 0
                     : $line['discount_percent']

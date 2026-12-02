@@ -13,8 +13,7 @@ const tabClass = 'rounded-md px-2 py-1 text-xs';
 export function TemplatePreviewPane({ data, isPending, isFetching, isError }: Props) {
   const [tab, setTab] = useState<'email' | 'text'>('email');
 
-  // The preview HTML comes from the API with raw HTML already stripped. It still renders in a
-  // sandboxed iframe with no scripts and no same-origin access; links open in a new tab.
+
   const srcDoc = useMemo(
     () => (data ? data.html.replace('<head>', '<head><base target="_blank">') : ''),
     [data],

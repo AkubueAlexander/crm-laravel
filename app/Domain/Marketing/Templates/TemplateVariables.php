@@ -7,10 +7,7 @@ namespace App\Domain\Marketing\Templates;
 use App\Models\EmailTemplate;
 use Illuminate\Validation\ValidationException;
 
-/**
- * The single whitelist of {{ variables }} a template may use, plus the save-time validation
- * (2.4: Actions call assertValid again; the request/UI layers are only UX).
- */
+
 final class TemplateVariables
 {
     public const PATTERN = '/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/';

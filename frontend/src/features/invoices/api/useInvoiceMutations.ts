@@ -7,7 +7,7 @@ import { invoiceDetailKey, invoicesListKey, invoicesRootKey } from './useInvoice
 
 export type CreateInvoiceVars = { quoteId: number; paymentTermsDays?: number };
 
-// Not optimistic: the server allocates the number and snapshots the quote. Tenant comes from the session (1.3).
+
 export function useCreateInvoice() {
     const queryClient = useQueryClient();
     const { tenant } = useTenant();
@@ -47,23 +47,19 @@ export function isStaleInvoiceError(err: unknown): boolean {
     return isApiError(err) && err.response?.status === 409;
 }
 
-// 409 = lock_version mismatch (3.0 pattern). 422 (invalid_transition, note_required) carries the server's own
-// sentence, which apiErrorMessage prefers.
+
 export function transitionInvoiceErrorMessage(err: unknown): string {
     if (isStaleInvoiceError(err)) return STALE_INVOICE_MESSAGE;
     return apiErrorMessage(err, 'Could not update the invoice. Please try again.');
 }
 
-// 3.0 pattern: optimistic patch of every cached list page and the detail, roll back on any error, reconcile with
-// the server's copy (the response, or `current` on a 409), then invalidate.
+
 export function useTransitionInvoice() {
     const queryClient = useQueryClient();
     const { tenant } = useTenant();
     const listKey = invoicesListKey(tenant?.id);
 
     function applyServerCopy(server: Invoice) {
-        // List rows never carry lines; keep their lines_count.
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { lines: _lines, ...rest } = server;
         queryClient.setQueriesData<InvoicesPage>({ queryKey: listKey }, (old) =>
             patchRow(old, server.id, (i) => ({ ...i, ...rest, lines_count: i.lines_count })),

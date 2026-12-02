@@ -6,7 +6,7 @@ use App\Domain\Tenant\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** 10.0: a sellable variant of a product. unit_price null = inherit the product's price. Written only by SaveProductAction. */
+
 class ProductVariant extends Model
 {
     use BelongsToTenant;

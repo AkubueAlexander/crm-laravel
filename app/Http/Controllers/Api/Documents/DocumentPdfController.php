@@ -7,8 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-// {quote} / {invoice} are plain ids (no route-model binding): DocumentPdf looks them up with an explicit tenant predicate.
-// GET only, read-only. ?download=1 sends the file as an attachment; otherwise it is shown inline (iframe preview).
+
 final class DocumentPdfController extends Controller
 {
     public function quote(Request $request, int $quote, DocumentPdf $pdf): Response

@@ -2,14 +2,10 @@
 
 namespace App\Domain\Quotes;
 
-/**
- * 10.1: pure, framework-free quote arithmetic in integer cents (no float money is ever stored).
- * Tax rates here are a placeholder keyed by the product's tax category; 10.4 delegates real tax to an external
- * service server-side. The client never sends totals or rates, and never computes them for storage.
- */
+
 final class QuoteTotals
 {
-    /** Basis points (1 bp = 0.01%). standard 7.5%, reduced 5%. */
+
     public const RATES_BPS = ['standard' => 750, 'reduced' => 500, 'zero' => 0, 'exempt' => 0];
 
     /**

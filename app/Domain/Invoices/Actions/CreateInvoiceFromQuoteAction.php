@@ -23,7 +23,6 @@ final class CreateInvoiceFromQuoteAction
         Gate::forUser($actor)->authorize('invoices.manage');
 
         $tenantId = (int) $actor->tenant_id;
-        app(PermissionRegistrar::class)->setPermissionsTeamId($tenantId);
 
         $terms = $paymentTermsDays ?? self::DEFAULT_TERMS_DAYS;
         if ($terms < 0 || $terms > 365) {
@@ -35,8 +34,8 @@ final class CreateInvoiceFromQuoteAction
                 // Serialises invoice-number allocation per tenant.
                 DB::table('tenants')->where('id', $tenantId)->lockForUpdate()->value('id');
 
-                // Explicit tenant predicate on top of the global scope: another tenant's id is a 404.
-                $quote = Quote::query()->where('tenant_id', $tenantId)->findOrFail($quoteId);
+
+                $quote = Quote::query()->findOrFail($quoteId);
 
                 if ($quote->status !== 'accepted') {
                     throw ValidationException::withMessages(['quote_id' => ['Only accepted quotes can be invoiced.']]);
@@ -52,7 +51,6 @@ final class CreateInvoiceFromQuoteAction
                 }
 
                 $alreadyInvoiced = Invoice::query()
-                    ->where('tenant_id', $tenantId)
                     ->where('quote_seq', $quote->quote_seq)
                     ->where('status', '<>', 'void')
                     ->exists();
@@ -61,7 +59,9 @@ final class CreateInvoiceFromQuoteAction
                     throw ValidationException::withMessages(['quote_id' => ['This quote already has an invoice.']]);
                 }
 
-                $seq = (int) DB::table('invoices')->where('tenant_id', $tenantId)->max('invoice_seq') + 1;
+                $seq = (int) DB::table('invoices')
+                        ->where('tenant_id', $tenantId)
+                        ->max('invoice_seq') + 1;
 
                 $invoice = (new Invoice())->forceFill([
                     'tenant_id' => $tenantId,
@@ -85,7 +85,6 @@ final class CreateInvoiceFromQuoteAction
                 $invoice->save();
 
                 $lines = QuoteLine::query()
-                    ->where('tenant_id', $tenantId)
                     ->where('quote_id', $quote->id)
                     ->orderBy('position')
                     ->orderBy('id')

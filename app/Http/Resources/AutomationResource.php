@@ -8,12 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * An automation as the SPA sees it (9.6). An explicit whitelist: no tenant id, no creator id. Trigger config and
- * step configs are rebuilt key by key because jsonb does not preserve key order.
- *
- * 9.6c-3: `enrollments` carries the counts per status. The list endpoint preloads them for the whole page in one
- * query (attribute enrollment_counts); any other caller falls back to a single query.
- *
+
  * @mixin Automation
  */
 class AutomationResource extends JsonResource

@@ -5,13 +5,7 @@ namespace App\Domain\Marketing\Automations;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * 9.6: the automation definition DSL: one trigger plus an ordered list of steps {type, config}.
- *
- * Same idea as SegmentDsl (9.2): everything allowed is whitelisted here, the catalog() drives the builder UI so
- * the SPA never hardcodes a trigger or a step type, and errors() never throws whatever the input looks like.
- * Ownership checks (segment, templates) run against the actor's own tenant only.
- */
+
 final class AutomationDsl
 {
     public const MAX_STEPS = 20;

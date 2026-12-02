@@ -61,11 +61,10 @@ final class QuoteController extends Controller
     {
         Gate::authorize('quotes.view');
 
-        $tenantId = (int) $request->user()->tenant_id;
-        $seq = Quote::query()->where('tenant_id', $tenantId)->findOrFail($quote)->quote_seq;
+
+        $seq = Quote::query()->findOrFail($quote)->quote_seq;
 
         $rows = Quote::query()
-            ->where('tenant_id', $tenantId)
             ->where('quote_seq', $seq)
             ->orderByDesc('version')
             ->get();

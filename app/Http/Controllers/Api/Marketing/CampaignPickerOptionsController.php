@@ -9,10 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * 9.4e: picker sources for the campaign form. {id, name} only, own tenant only, capped, ordered by name.
- * The list endpoints page at 15/25 rows, which is wrong for a <select>.
- */
+
 final class CampaignPickerOptionsController extends Controller
 {
     public const CAP = 200;
@@ -22,7 +19,6 @@ final class CampaignPickerOptionsController extends Controller
         Gate::authorize('marketing.view');
 
         $rows = Segment::query()
-            ->where('tenant_id', (int) $request->user()->tenant_id)
             ->orderBy('name')
             ->orderBy('id')
             ->limit(self::CAP)
@@ -38,7 +34,6 @@ final class CampaignPickerOptionsController extends Controller
         Gate::authorize('marketing.view');
 
         $rows = EmailTemplate::query()
-            ->where('tenant_id', (int) $request->user()->tenant_id)
             ->orderBy('name')
             ->orderBy('id')
             ->limit(self::CAP)

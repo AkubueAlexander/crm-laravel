@@ -2,7 +2,7 @@ import { lazy } from 'react';
 import { createRoute, lazyRouteComponent, notFound, useParams, type AnyRoute } from '@tanstack/react-router';
 import { validateAutomationsSearch } from '@/features/marketing/schemas/automation';
 
-// 6.3b: pages are their own chunks; the route's pending fallback covers the load.
+
 const AutomationsPage = lazyRouteComponent(() => import('@/features/marketing/components/AutomationsPage'), 'AutomationsPage');
 const AutomationBuilderPage = lazy(() =>
     import('@/features/marketing/components/AutomationBuilderPage').then((m) => ({ default: m.AutomationBuilderPage })),
@@ -18,11 +18,7 @@ function EditAutomationRoute() {
     return <AutomationBuilderPage automationId={automationId} />;
 }
 
-/**
- * Registers /marketing/automations (list, URL-persisted filters), /marketing/automations/new and
- * /marketing/automations/$automationId under the same parent as the other marketing routes.
- * Static "new" beats the dynamic segment in TanStack Router matching.
- */
+
 export function createAutomationRoutes<TParent extends AnyRoute>(getParentRoute: () => TParent) {
     const listRoute = createRoute({
         getParentRoute,

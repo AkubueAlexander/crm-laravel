@@ -6,7 +6,7 @@ use App\Domain\Tenant\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** 9.6: one ordered step of an automation. Written only by SaveAutomationAction. */
+
 class AutomationStep extends Model
 {
     use BelongsToTenant;

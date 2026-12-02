@@ -12,11 +12,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\PermissionRegistrar;
 
-/**
- * 10.5: renders a quote or an invoice as a PDF, server-side only. Read-only: it never changes data. The actor must
- * hold the matching .view permission, the lookup carries an explicit tenant predicate (another tenant's id is a
- * 404), and remote resources are disabled in the renderer so nothing is fetched while rendering.
- */
+
 final class DocumentPdf
 {
     /** @return array{filename: string, content: string} */

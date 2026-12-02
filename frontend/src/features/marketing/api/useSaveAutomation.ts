@@ -6,8 +6,6 @@ import type { AutomationPayload } from '../schemas/automationForm';
 import { automationDetailKey } from './useAutomation';
 import { automationsListKey } from './useAutomations';
 
-// Not optimistic: a definition is validated server-side (AutomationDsl) and a save can legitimately fail with 422,
-// so the UI waits for the real response. A save bumps lock_version, so the detail and list caches are refetched.
 
 export function useCreateAutomation() {
     const queryClient = useQueryClient();

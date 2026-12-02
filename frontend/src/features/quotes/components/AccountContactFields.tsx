@@ -16,8 +16,7 @@ function toId(value: string): number | null {
     return Number.isInteger(n) && n > 0 ? n : null;
 }
 
-// 10.1: optional Account and Contact for a quote. Both lists come from TanStack Query (tenant-namespaced keys
-// live in the hooks). The form only holds the selected ids; the server re-validates ownership (1.3, 14.2).
+
 export function AccountContactFields({ control }: { control: Control<QuoteFormValues> }) {
     const account = useController({ control, name: 'account_id' });
     const contact = useController({ control, name: 'contact_id' });

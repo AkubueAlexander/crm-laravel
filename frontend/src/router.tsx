@@ -153,7 +153,7 @@ const usersRoute = createRoute({
     component: UsersPage,
 });
 
-// 9.1b: campaign list. Filters, sort and page live in the URL (8.7).
+
 const marketingRoute = createRoute({
     getParentRoute: () => authenticatedLayoutRoute,
     path: '/marketing',
@@ -169,7 +169,7 @@ const segmentsRoute = createRoute({
     component: SegmentsPage,
 });
 
-// 9.8b: lead capture forms (admin). The public page for a form is /f/{uuid} (9.8c), outside this layout.
+
 const leadFormsRoute = createRoute({
     getParentRoute: () => authenticatedLayoutRoute,
     path: '/marketing/forms',
@@ -233,7 +233,7 @@ const invoiceDetailRoute = createRoute({
     component: InvoiceDetail,
 });
 
-// 9.10: campaign dashboard.
+
 const campaignDashboardRoute = createRoute({
     getParentRoute: () => authenticatedLayoutRoute,
     path: '/marketing/campaigns/$campaignId',
