@@ -19,8 +19,6 @@ final class StartContactImportAction
     {
         Gate::forUser($actor)->authorize('contacts.create');
 
-        // Reject a bad header or an oversized file synchronously, with a clear message,
-        // instead of failing silently later on a queue worker.
         try {
             $total = ContactCsvReader::inspect((string) $file->getRealPath());
         } catch (InvalidArgumentException $e) {

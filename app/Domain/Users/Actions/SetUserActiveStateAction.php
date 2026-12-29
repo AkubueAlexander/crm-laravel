@@ -16,7 +16,7 @@ final class SetUserActiveStateAction
 {
     public function execute(User $actor, int $targetId, bool $active): User
     {
-        // 2.4: server-side re-validation, independent of the request layer.
+
         Gate::forUser($actor)->authorize('users.manage');
 
         $tenantId = (int) $actor->tenant_id;

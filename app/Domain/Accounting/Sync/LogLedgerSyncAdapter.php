@@ -4,7 +4,7 @@ namespace App\Domain\Accounting\Sync;
 
 use Illuminate\Support\Facades\Log;
 
-/** 12.2: makes no external calls. Logs counts only (no ledger content), so the whole flow can run without credentials. */
+
 class LogLedgerSyncAdapter implements LedgerSyncAdapter
 {
     public function pushAccounts(array $accounts): int

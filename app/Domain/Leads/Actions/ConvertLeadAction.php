@@ -98,7 +98,7 @@ final class ConvertLeadAction
             return null;
         }
 
-        // The BelongsToTenant global scope keeps this lookup inside the tenant.
+
         $existing = Account::query()
             ->whereRaw('lower(name) = ?', [mb_strtolower($company)])
             ->first();

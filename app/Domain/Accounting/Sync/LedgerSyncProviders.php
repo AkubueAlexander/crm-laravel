@@ -4,7 +4,7 @@ namespace App\Domain\Accounting\Sync;
 
 use Illuminate\Support\Facades\DB;
 
-/** 12.2: the provider catalog, the tenant's current choice, and the adapter factory. */
+
 final class LedgerSyncProviders
 {
     public const DEFAULT = 'log';

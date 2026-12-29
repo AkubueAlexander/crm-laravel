@@ -27,7 +27,6 @@ final class AccountController extends Controller
             ->with('owner:id,name')
             ->withCount('contacts')
             ->when($q !== '', function ($query) use ($q) {
-                // Escape LIKE wildcards; Postgres uses backslash as the default escape.
                 $like = '%'.addcslashes($q, '\\%_').'%';
                 $query->where('name', 'ilike', $like);
             })
@@ -48,7 +47,7 @@ final class AccountController extends Controller
 
     public function store(StoreAccountRequest $request, CreateAccountAction $action): AccountResource
     {
-        // A freshly created model makes Laravel respond 201 automatically.
+
         return $this->present($action->execute($request->user(), $request->validated()));
     }
 

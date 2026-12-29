@@ -10,11 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\PermissionRegistrar;
 
-/**
- * 10.6a: reverses a payment (the row stays, marked voided, with who/when/why). Allowed while the invoice is issued
- * or paid; reversing a payment on a paid invoice reopens it (paid -> issued), a correction rather than a workflow
- * move. Runs under the invoice row lock and bumps lock_version.
- */
+
 final class VoidPaymentAction
 {
     public function execute(User $actor, int $paymentId, string $reason): Invoice

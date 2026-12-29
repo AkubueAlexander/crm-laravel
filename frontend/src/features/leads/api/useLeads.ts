@@ -27,6 +27,6 @@ export function useLeads({ page, sort, direction, filters }: UseLeadsParams) {
             return leadsPageSchema.parse(data);
         },
         enabled: !!tenant?.id,
-        placeholderData: (prev) => prev, // keep old page visible while the next loads
+        placeholderData: (prev) => prev,
     });
 }

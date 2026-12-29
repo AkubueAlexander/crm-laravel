@@ -28,11 +28,7 @@ class EnrollForTriggerJob implements ShouldQueue
     ) {
     }
 
-    /**
-     * The hook the create Actions call. It must never break the creation itself: one cheap query decides
-     * whether anything is listening, the job is only queued after the surrounding transaction commits,
-     * and any failure here is reported, not thrown.
-     */
+
     public static function fire(int $tenantId, string $trigger, ?int $contactId, ?int $leadId): void
     {
         try {

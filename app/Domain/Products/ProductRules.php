@@ -5,10 +5,6 @@ namespace App\Domain\Products;
 use App\Models\Product;
 use Illuminate\Validation\Rule;
 
-/**
- * Single source of truth for product input rules. Used by the HTTP Form Request (fast,
- * field-keyed 422s at the edge) and by SaveProductAction (the real boundary, blueprint 2.4).
- */
 final class ProductRules
 {
     /** @return array<string, mixed> */

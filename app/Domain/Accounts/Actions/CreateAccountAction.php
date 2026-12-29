@@ -17,7 +17,6 @@ final class CreateAccountAction
     {
         Gate::forUser($actor)->authorize('accounts.create');
 
-        // Whitelist: tenant_id and anything else is dropped. tenant_id is stamped by BelongsToTenant.
         $data = Arr::only($data, self::KEYS);
 
         TenantOwnership::assertUser('owner_id', $data['owner_id'] ?? null, (int) $actor->tenant_id);

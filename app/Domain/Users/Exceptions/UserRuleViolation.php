@@ -6,10 +6,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use RuntimeException;
 
-/**
- * A business rule stopped a user-management change. Renders itself in the app's standard
- * {message, errors, code} error shape (14.3), so Actions can throw it from anywhere.
- */
+
 final class UserRuleViolation extends RuntimeException
 {
     private function __construct(string $message, public readonly string $errorCode, public readonly int $status)

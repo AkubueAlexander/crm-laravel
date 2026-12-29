@@ -24,15 +24,14 @@ final class SaveProductAction
 
         $tenantId = (int) $actor->tenant_id;
 
-        // BelongsToTenant stamps tenant_id from the resolved context, so the actor and the
-        // context must agree; otherwise a row would silently land in the wrong tenant.
+
         if ($tenantId <= 0 || ! TenantContext::hasTenant() || (int) TenantContext::id() !== $tenantId) {
             throw ValidationException::withMessages([
                 'tenant' => ['A valid tenant context is required.'],
             ]);
         }
 
-        // Re-validate here: the Form Request is UX, this is the boundary (2.4).
+
         $data = Validator::make($data, ProductRules::all())->validate();
 
         $variants = array_values($data['variants']);

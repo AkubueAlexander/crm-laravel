@@ -4,9 +4,7 @@ use App\Http\Controllers\Api\Purchasing\PurchaseOrderController;
 use App\Http\Controllers\Api\Purchasing\SupplierController;
 use Illuminate\Support\Facades\Route;
 
-// 11.2b: suppliers and purchase orders. Required from routes/api.php INSIDE the authenticated group (auth:sanctum,
-// resolve.tenant). Ids are plain ints on purpose (no route-model binding): every lookup carries an explicit tenant predicate.
-// Permissions: inventory.view to read, inventory.manage to change.
+
 Route::get('suppliers', [SupplierController::class, 'index']);
 
 Route::post('suppliers', [SupplierController::class, 'store'])->middleware('throttle:30,1');

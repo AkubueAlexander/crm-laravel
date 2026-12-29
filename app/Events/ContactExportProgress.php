@@ -7,11 +7,7 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 
-/**
- * Pushed on the tenant-scoped private user channel authorized by UserChannel (1.5).
- * Carries no file location: the client re-reads the export through the API, which is
- * the only place a signed download URL is minted.
- */
+
 final class ContactExportProgress implements ShouldBroadcastNow
 {
     use Dispatchable;

@@ -12,7 +12,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-// 13.1b: employees. {employee} is a plain id on purpose (no route-model binding): every lookup carries an explicit tenant predicate.
+
 final class EmployeeController extends Controller
 {
     private const SORT_COLUMNS = ['name' => 'name', 'hire_date' => 'hire_date', 'created_at' => 'created_at'];

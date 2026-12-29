@@ -38,7 +38,7 @@ const num = (v: string): number | null => (v === '' ? null : Number(v));
 
 export type SaveEmployeeVars = { employeeId?: number; values: EmployeeFormValues };
 
-// NOT optimistic: the server validates ownership of the linked ids and uniqueness. An edit replaces the profile.
+
 export function useSaveEmployee() {
     const invalidate = useInvalidateHr();
     return useMutation({

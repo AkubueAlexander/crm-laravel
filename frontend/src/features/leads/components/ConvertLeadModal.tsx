@@ -74,7 +74,7 @@ function ConvertLeadForm({ lead, onClose, onNeedsLastName }: ConvertLeadFormProp
             setConverted(await convertLead.mutateAsync(payload));
         } catch (err) {
             const result = getConvertFailure(err);
-            // 14.3: field-level 422s land on the matching input.
+
             if (result.fieldErrors) {
                 for (const [field, messages] of Object.entries(result.fieldErrors)) {
                     setError(field as keyof ConvertLeadFormValues, { message: messages[0] });

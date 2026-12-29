@@ -23,7 +23,6 @@ class ListContactsRequest extends FormRequest
             'sort' => ['nullable', Rule::in(self::SORTABLE)],
             'direction' => ['nullable', Rule::in(['asc', 'desc'])],
             'q' => ['nullable', 'string', 'max:100'],
-            // Tenant-scoped: another tenant's account id must look exactly like a missing one.
             'account_id' => [
                 'nullable',
                 'integer',

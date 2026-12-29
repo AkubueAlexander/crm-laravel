@@ -13,7 +13,7 @@ import {
     type UserOption,
 } from '../schemas/hr';
 
-// Everything under this key is tenant-namespaced (1.2); mutations invalidate it.
+
 export function hrRootKey(tenantId: unknown) {
     return ['hr', tenantId] as const;
 }
@@ -74,7 +74,7 @@ export function useHrUnits({ kind, page, q, status, enabled }: { kind: HrUnitKin
     });
 }
 
-// Active units of a kind, for selects and filters (first 100 by name).
+
 export function useHrUnitOptions(kind: HrUnitKind, enabled: boolean) {
     const { tenant } = useTenant();
     return useQuery<HrUnit[]>({

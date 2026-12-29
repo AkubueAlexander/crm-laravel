@@ -6,9 +6,7 @@ use App\Http\Controllers\Api\Accounting\LedgerReportController;
 use App\Http\Controllers\Api\Accounting\LedgerSyncController;
 use Illuminate\Support\Facades\Route;
 
-// 12.0b: general ledger. Required from routes/api.php INSIDE the authenticated group (auth:sanctum, resolve.tenant).
-// Ids are plain ints on purpose (no route-model binding): every lookup carries an explicit tenant predicate.
-// Permissions: accounting.view to read (including reports), accounting.manage to change.
+
 
 // Chart of accounts. Literal paths before {account}.
 Route::get('accounting/accounts', [LedgerAccountController::class, 'index']);

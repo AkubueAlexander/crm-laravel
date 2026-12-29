@@ -28,8 +28,7 @@ function toFormValues(po: PurchaseOrder): PoFormValues {
     };
 }
 
-//ems; the total shown is an estimate,
-// the server computes the real one. Editing sends the lock_version (409 when someone else changed the PO).
+
 export function PurchaseOrderBuilder() {
     const canManage = usePermission('inventory.manage');
     const navigate = useNavigate();
@@ -56,7 +55,7 @@ export function PurchaseOrderBuilder() {
             resetFor.current = po.id;
             form.reset(toFormValues(po));
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+
     }, [po]);
 
     if (!canManage) return <p className="text-sm text-[var(--color-ink-muted)]">You don&apos;t have access to edit purchase orders.</p>;

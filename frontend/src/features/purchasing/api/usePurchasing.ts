@@ -50,7 +50,7 @@ export function useSuppliers(params: SuppliersListParams = {}) {
     });
 }
 
-// Active suppliers for the picker in the PO builder (first 100 by name).
+
 export function useSupplierOptions(enabled = true) {
     const { tenant } = useTenant();
 

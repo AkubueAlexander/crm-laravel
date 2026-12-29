@@ -14,12 +14,7 @@ final class StoreActivityRequest extends FormRequest
         return $this->user()?->can('activities.create') ?? false;
     }
 
-    /**
-     * The backend boundary (14.2). tenant_id is never accepted; the target must be an
-     * alias from the whitelist, and its tenant is verified again in CreateActivityAction.
-     *
-     * @return array<string, mixed>
-     */
+
     public function rules(): array
     {
         return [

@@ -4,10 +4,7 @@ namespace App\Http\Requests\Leads;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * All fields optional: they only shape the Deal created by the conversion.
- * Zod on the frontend is UX; this is the boundary (14.2).
- */
+
 final class ConvertLeadRequest extends FormRequest
 {
     public function authorize(): bool

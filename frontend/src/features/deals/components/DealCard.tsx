@@ -36,7 +36,6 @@ export function DealCard({ deal, onActivity }: DealCardProps) {
             {onActivity && (
                 <button
                     type="button"
-                    // Stop the pointer-down from reaching the drag listeners on the card.
                     onPointerDown={(e) => e.stopPropagation()}
                     onClick={() => onActivity(deal)}
                     className="mt-2 text-xs text-indigo-600 hover:underline"

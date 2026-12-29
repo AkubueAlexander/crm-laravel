@@ -19,7 +19,6 @@ class DealResource extends JsonResource
             'expected_close_date' => $this->expected_close_date?->toDateString(),
             'stage' => array_search($this->state::class, TransitionDealAction::STATE_MAP) ?: null,
             'stage_label' => $this->state->label(),
-            // 9.9: where the deal came from (copied from the lead on conversion; read-only).
             'source' => $this->source,
             'lead_form_id' => $this->lead_form_id,
             'utm_source' => $this->utm_source,

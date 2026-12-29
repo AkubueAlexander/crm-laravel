@@ -25,7 +25,7 @@ final class CreateInvitationAction
      */
     public function execute(User $actor, string $email, string $role, bool $resend = false): UserInvitation
     {
-        // 2.4: server-side re-validation, independent of the request layer.
+
         Gate::forUser($actor)->authorize('users.manage');
 
         $email = Str::lower(trim($email));

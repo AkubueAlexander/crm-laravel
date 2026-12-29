@@ -10,8 +10,7 @@ import { publicUrl } from './LeadFormShareBox';
 
 const columnHelper = createColumnHelper<LeadForm>();
 
-// 9.8b: container owns the queries and "which dialog is open" (8.1/8.2). Display-only permission: the Actions
-// re-check marketing.manage on the API (2.3).
+
 export function LeadFormsPage() {
   const canManage = usePermission('marketing.manage');
   const [page, setPage] = useState(1);

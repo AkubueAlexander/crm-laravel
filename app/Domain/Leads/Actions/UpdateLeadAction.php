@@ -3,6 +3,7 @@
 namespace App\Domain\Leads\Actions;
 
 use App\Domain\Leads\LeadRules;
+use App\Domain\Leads\Scoring\LeadScoring;
 use App\Models\Lead;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -15,14 +16,12 @@ final class UpdateLeadAction
     {
         Gate::forUser($actor)->authorize('leads.update');
 
-        // "status" can never reach "converted" here: LeadRules excludes it, and this Action
-        // enforces that itself. Only ConvertLeadAction sets it.
+
         $data = Validator::make($data, LeadRules::update((int) $actor->tenant_id))->validate();
 
         $lead->update($data);
 
-        // 9.7: any field the score depends on may have changed.
-        \App\Domain\Leads\Scoring\LeadScoring::applyTo($lead);
+        LeadScoring::applyTo($lead);
 
         return $lead;
     }

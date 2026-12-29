@@ -8,14 +8,20 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * A pending invitation as an administrator sees it (8c.2c). An explicit whitelist:
- * the token and its hash never leave through here.
+ * Represents a pending invitation as seen by an administrator.
+ *
+ * Only explicitly whitelisted fields are exposed.
+ * The invitation token and its hash are never returned.
  *
  * @mixin UserInvitation
  */
 class InvitationResource extends JsonResource
 {
-    /** @return array<string, mixed> */
+    /**
+     * Transform the invitation into an API response.
+     *
+     * @return array<string, mixed>
+     */
     public function toArray(Request $request): array
     {
         return [

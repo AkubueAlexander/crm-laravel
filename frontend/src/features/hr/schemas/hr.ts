@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { paginationMetaSchema } from '@/shared/schemas/pagination';
 
-// 13.1c: HR (employees, teams, territories). Mirrors EmployeeResource / HrUnitResource.
+
 export const HR_UNIT_KINDS = ['team', 'territory'] as const;
 export type HrUnitKind = (typeof HR_UNIT_KINDS)[number];
 
@@ -60,7 +60,7 @@ export type Employee = z.infer<typeof employeeSchema>;
 export type EmployeesPage = z.infer<typeof employeesPageSchema>;
 export type UserOption = z.infer<typeof userOptionSchema>;
 
-// One Zod schema per form (8.3). The Laravel Actions stay the real boundary.
+
 export const unitFormSchema = z.object({
     name: z.string().trim().min(1, 'Enter a name').max(120, 'Max 120 characters'),
     description: z.string().trim().max(500, 'Max 500 characters'),
@@ -103,7 +103,7 @@ export function unitToForm(u: HrUnit | null): UnitFormValues {
     return { name: u?.name ?? '', description: u?.description ?? '', is_active: u?.is_active ?? true };
 }
 
-// URL search state (8.7). Validators never throw. The router parses numeric-looking values to numbers, so accept both.
+
 function posInt(v: unknown): number | undefined {
     const n = Number(v);
     return Number.isInteger(n) && n > 0 ? n : undefined;

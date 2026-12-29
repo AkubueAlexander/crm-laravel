@@ -19,7 +19,7 @@ final class StartContactExportAction
         $filters = ContactsExport::normalizeFilters($input);
 
         // Reject an empty or oversized export synchronously, with a clear message.
-        $total = ContactsExport::queryFor((int) $actor->tenant_id, $filters)->reorder()->count();
+        $total = ContactsExport::queryFor($filters)->reorder()->count();
 
         if ($total === 0) {
             throw ValidationException::withMessages([

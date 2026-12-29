@@ -13,12 +13,7 @@ use Illuminate\Validation\ValidationException;
 use Spatie\Permission\PermissionRegistrar;
 use Throwable;
 
-/**
- * 12.2: "Sync now". Creates a queued run for the tenant's current provider and dispatches the job AFTER the outermost
- * commit. One active run per tenant: a friendly pre-check plus the partial unique index as the race guard. A queued or
- * running run older than 30 minutes is considered dead (worker crash) and is closed as failed first, so it cannot block
- * syncing forever. Needs accounting.manage.
- */
+
 final class RequestLedgerSyncAction
 {
     private const STALE_MINUTES = 30;

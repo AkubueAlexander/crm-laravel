@@ -6,13 +6,7 @@ use App\Models\Invoice;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * An invoice as the SPA sees it (10.4). Explicit whitelist: no tenant id. Money is a decimal string.
- * Lines appear only when loaded (show/store); the list carries lines_count instead.
- * Line "variant_id" mirrors the quote resource (stored as product_variant_id).
- *
- * @mixin Invoice
- */
+
 class InvoiceResource extends JsonResource
 {
     /** @return array<string, mixed> */

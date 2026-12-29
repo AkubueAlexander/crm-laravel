@@ -4,11 +4,7 @@ namespace App\Domain\Leads;
 
 use Illuminate\Validation\Rule;
 
-/**
- * Single source of truth for lead input rules. Used by the Form Requests (fast, field-keyed 422s)
- * and by CreateLeadAction / UpdateLeadAction (the real boundary, blueprint 2.4).
- * "converted" is never assignable here: only ConvertLeadAction sets it.
- */
+
 final class LeadRules
 {
     public const ASSIGNABLE_STATUSES = ['new', 'contacted', 'qualified', 'disqualified'];

@@ -28,8 +28,7 @@ final class CreateActivityAction
         // You may only log activity against a record you are allowed to see.
         Gate::forUser($actor)->authorize(Activity::targetViewPermission($targetType));
 
-        // Tenant global scope applies: another tenant's record (or a missing or
-        // soft-deleted one) is simply not found. Fails closed with no tenant context.
+
         $target = $class::query()->find($targetId);
         if ($target === null) {
             throw ValidationException::withMessages([

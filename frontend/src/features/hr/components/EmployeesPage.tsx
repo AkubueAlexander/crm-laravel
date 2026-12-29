@@ -15,7 +15,7 @@ function StatusBadge({ active }: { active: boolean }) {
     return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'}`}>{active ? 'Active' : 'Inactive'}</span>;
 }
 
-// 13.1c: employees list. Filters and page live in the URL (8.7).
+
 export function EmployeesPage() {
     const allowed = usePermission('hr.view');
     const canManage = usePermission('hr.manage');
@@ -34,7 +34,6 @@ export function EmployeesPage() {
     useEffect(() => {
         const next = debouncedQ.trim();
         if (next !== (search.q ?? '')) setSearch({ q: next, page: undefined });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [debouncedQ]);
 
     const teams = useHrUnitOptions('team', allowed);
@@ -52,7 +51,7 @@ export function EmployeesPage() {
         if (data && data.data.length === 0 && page > 1) {
             setSearch({ page: Math.max(1, Math.min(page - 1, data.meta.last_page)) });
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+
     }, [data, page]);
 
     const columns = useMemo(

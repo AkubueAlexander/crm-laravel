@@ -10,8 +10,7 @@ use App\Http\Requests\Invoices\VoidPaymentRequest;
 use App\Http\Resources\InvoiceResource;
 use Illuminate\Http\JsonResponse;
 
-// {invoice} / {payment} are plain ids on purpose (no route-model binding): the Actions look them up with an explicit
-// tenant predicate. Validation failures from the Actions are ValidationExceptions (422 with field errors).
+
 final class PaymentController extends Controller
 {
     public function store(RecordPaymentRequest $request, int $invoice, RecordPaymentAction $action): JsonResponse

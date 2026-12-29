@@ -15,7 +15,7 @@ use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 
 class ContactsExport extends StringValueBinder implements FromQuery, WithCustomCsvSettings, WithCustomValueBinder, WithHeadings, WithMapping
 {
-    /** Mirrors the sortable columns of the contacts list (frontend CONTACT_SORTABLE_COLUMNS). */
+
     public const SORTABLE = ['last_name', 'first_name', 'email', 'created_at'];
 
     public function __construct(private readonly Builder $query)
@@ -43,12 +43,11 @@ class ContactsExport extends StringValueBinder implements FromQuery, WithCustomC
      *
      * @param array<string, mixed> $filters
      */
-    public static function queryFor(int $tenantId, array $filters): Builder
+    public static function queryFor(array $filters): Builder
     {
         $f = self::normalizeFilters($filters);
 
         return Contact::query()
-            ->where('tenant_id', $tenantId)
             ->matchingSearch($f['q'])
             ->orderBy($f['sort'], $f['direction'])
             ->orderBy('id'); // stable tiebreaker: chunked reads must never skip or repeat a row

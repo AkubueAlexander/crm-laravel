@@ -11,12 +11,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\PermissionRegistrar;
 
-/**
- * 10.6a: records a payment on an ISSUED invoice. Partial payments are fine; overpaying is not. The balance check
- * and the update run under the invoice row lock, so two cashiers can never overpay together. The invoice's
- * lock_version is bumped on every payment (other open screens get a 409 on their next action). When the balance
- * reaches zero the invoice moves to paid. All amounts are integer cents; the client never sends totals.
- */
+
 final class RecordPaymentAction
 {
     public const METHODS = ['bank_transfer', 'card', 'cash', 'cheque', 'other'];

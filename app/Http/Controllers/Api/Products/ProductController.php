@@ -26,7 +26,6 @@ final class ProductController extends Controller
         $q = trim((string) ($v['q'] ?? ''));
 
         $products = Product::query()
-            ->where('tenant_id', $tenantId)
             ->withCount('variants')
             ->when($q !== '', function ($query) use ($q, $tenantId) {
                 $like = '%'.addcslashes($q, '\\%_').'%';

@@ -5,10 +5,7 @@ namespace App\Domain\Tenant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Invariant checks Actions run regardless of caller: a referenced record must belong to the
- * actor's tenant. Another tenant's id is reported exactly like a missing one.
- */
+
 final class TenantOwnership
 {
     public static function assertUser(string $field, mixed $id, int $tenantId): void

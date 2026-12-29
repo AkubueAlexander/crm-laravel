@@ -6,11 +6,7 @@ use App\Models\HrUnit;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * A team or territory as the SPA sees it (13.1). Explicit whitelist: no tenant id.
- *
- * @mixin HrUnit
- */
+
 class HrUnitResource extends JsonResource
 {
     /** @return array<string, mixed> */

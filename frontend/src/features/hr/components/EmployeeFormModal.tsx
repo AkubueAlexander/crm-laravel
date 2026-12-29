@@ -10,7 +10,7 @@ import { employeeFormSchema, employeeToForm, type Employee, type EmployeeFormVal
 
 type Option = { id: number; name: string };
 
-// Keeps a currently held inactive unit selectable so saving does not silently clear it.
+
 function withCurrent(options: Option[], current: Option | null | undefined): Option[] {
     if (current && !options.some((o) => o.id === current.id)) return [...options, { id: current.id, name: `${current.name} (inactive)` }];
     return options;
@@ -18,7 +18,7 @@ function withCurrent(options: Option[], current: Option | null | undefined): Opt
 
 const INPUT = 'w-full rounded-md border px-3 py-2 text-sm';
 
-// 13.1c: create / edit an employee. RHF + Zod (8.3); the server is the boundary (14.2).
+
 export function EmployeeFormModal({ open, employee, onClose }: { open: boolean; employee: Employee | null; onClose: () => void }) {
     const canLinkUsers = usePermission('accounts.view');
     const users = useUserOptions(open && canLinkUsers);
@@ -33,7 +33,6 @@ export function EmployeeFormModal({ open, employee, onClose }: { open: boolean; 
             form.reset(employeeToForm(employee));
             save.reset();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open, employee?.id]);
 
     const userOptions = withCurrent(

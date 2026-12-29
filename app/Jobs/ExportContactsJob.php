@@ -39,7 +39,7 @@ class ExportContactsJob implements ShouldQueue
         // System work: bypass the tenant scope explicitly; tenant context is set from the row below.
         $export = ContactExport::withoutTenantScope()->find($this->exportId);
 
-        // Idempotent: a retry, a double dispatch or a finished export is a no-op.
+
         if ($export === null || $export->status !== ContactExport::STATUS_PENDING) {
             return;
         }
@@ -84,7 +84,7 @@ class ExportContactsJob implements ShouldQueue
     {
         Gate::forUser($user)->authorize('contacts.view');
 
-        $query = ContactsExport::queryFor((int) $export->tenant_id, $export->filters ?? []);
+        $query = ContactsExport::queryFor($export->filters ?? []);
         $total = (clone $query)->reorder()->count();
 
         if ($total > ContactExport::maxRows()) {

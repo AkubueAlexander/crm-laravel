@@ -6,10 +6,7 @@ use App\Models\Quote;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * Shape check only. Which permission a given move needs (manage vs approve) and whether the move is legal is
- * decided by TransitionQuoteAction, which re-checks everything (2.4).
- */
+
 class TransitionQuoteRequest extends FormRequest
 {
     public function authorize(): bool

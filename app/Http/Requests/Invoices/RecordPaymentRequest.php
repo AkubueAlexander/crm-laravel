@@ -6,10 +6,7 @@ use App\Domain\Invoices\Actions\RecordPaymentAction;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * 10.6b: shape check only. RecordPaymentAction re-checks everything under the invoice row lock (2.4):
- * amount format and sign, status, overpayment, future dates.
- */
+
 class RecordPaymentRequest extends FormRequest
 {
     public function authorize(): bool

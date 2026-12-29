@@ -7,8 +7,8 @@ import { useCreateAccount, useUpdateAccount } from '../api/useAccountMutations';
 import { useOwnerOptions } from '../api/useOwnerOptions';
 
 type AccountFormProps = {
-    account?: Account; // present -> edit mode, absent -> create mode
-    onSuccess?: (account: Account) => void;
+    account?: Account;
+    onSuccess?: () => void;
 };
 
 function normalize(value: string | null | undefined): string | null {
@@ -40,7 +40,7 @@ export function AccountForm({ account, onSuccess }: AccountFormProps) {
     const updateAccount = useUpdateAccount(account?.id ?? 0);
     const owners = useOwnerOptions();
 
-    // Keep the current owner selectable even if they are missing from the options list.
+
     const ownerChoices = useMemo(() => {
         const list = owners.data ?? [];
         const current = account?.owner;
@@ -58,10 +58,10 @@ export function AccountForm({ account, onSuccess }: AccountFormProps) {
         };
 
         try {
-            const saved = isEdit
+            isEdit
                 ? await updateAccount.mutateAsync(payload)
                 : await createAccount.mutateAsync(payload);
-            onSuccess?.(saved);
+            onSuccess?.();
         } catch (err) {
             if (isApiError(err) && err.response?.data.errors) {
                 for (const [field, messages] of Object.entries(err.response.data.errors)) {

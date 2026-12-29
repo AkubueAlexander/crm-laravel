@@ -12,9 +12,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-// 13.1a: teams and territories. The kind comes from the route default (routes/hr.php) and is read from the route, not
-// taken as an argument: Laravel passes plain route parameters positionally, so a default after {unit} would swap them.
-// {unit} is a plain id on purpose (no route-model binding): every lookup carries an explicit tenant predicate and the kind.
+
 final class HrUnitController extends Controller
 {
     private const SORT_COLUMNS = ['name' => 'name', 'created_at' => 'created_at'];
@@ -33,13 +31,12 @@ final class HrUnitController extends Controller
             'page' => ['nullable', 'integer', 'min:1'],
         ]);
 
-        $tenantId = (int) $request->user()->tenant_id;
+
         $q = trim((string) ($v['q'] ?? ''));
         $direction = $v['direction'] ?? 'asc';
         $column = self::SORT_COLUMNS[$v['sort'] ?? 'name'];
 
         $rows = HrUnit::query()
-            ->where('tenant_id', $tenantId)
             ->where('kind', $kind)
             ->when($q !== '', fn ($query) => $query->where('name', 'ilike', '%'.addcslashes($q, '\\%_').'%'))
             ->when(isset($v['active']), fn ($query) => $query->where('is_active', filter_var($v['active'], FILTER_VALIDATE_BOOLEAN)))
@@ -57,7 +54,7 @@ final class HrUnitController extends Controller
         Gate::authorize('hr.view');
 
         return new HrUnitResource(
-            HrUnit::query()->where('tenant_id', (int) $request->user()->tenant_id)->where('kind', $kind)->findOrFail($unit),
+            HrUnit::query()->where('kind', $kind)->findOrFail($unit),
         );
     }
 

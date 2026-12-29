@@ -50,8 +50,7 @@ export function AccountsPage() {
         }
     }
 
-    // Rows are clickable for anyone who can edit OR see activity. A view-only user
-    // goes straight to the timeline and never sees the edit form.
+
     const canOpenRow = canUpdate || canViewActivities;
 
     return (

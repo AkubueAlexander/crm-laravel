@@ -28,7 +28,7 @@ final class RevokeInvitationAction
 
             $invitation->delete();
 
-            // 8c.3: the label keeps the address readable after the row is gone.
+
             AuditRecorder::record($tenantId, (int) $actor->id, 'invitation.revoked', 'invitation', $invitationId, $invitation->email, ['role' => $invitation->role]);
         });
     }

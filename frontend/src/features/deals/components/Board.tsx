@@ -51,7 +51,7 @@ export function DealsBoard() {
     const moveDealStage = useMoveDealStage();
     const [conflictMessage, setConflictMessage] = useState<string | null>(null);
     const [activityTarget, setActivityTarget] = useState<ActivityTimelineTarget | null>(null);
-    // Display-only (2.3): the API re-checks activities.view and deals.view.
+
     const canViewActivities = usePermission('activities.view');
     const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
@@ -77,6 +77,7 @@ export function DealsBoard() {
 
     const dealsByStage = useMemo(() => {
         const grouped = new Map<DealStage, Deal[]>(DEAL_STAGES.map((s) => [s.value, []]));
+
         for (const deal of deals ?? []) {
             grouped.get(deal.stage)?.push(deal);
         }

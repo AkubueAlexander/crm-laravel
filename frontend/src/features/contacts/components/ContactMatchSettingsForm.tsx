@@ -5,7 +5,7 @@ import { isApiError } from '@/shared/lib/apiClient';
 import { updateMatchSettingsSchema, type UpdateMatchSettingsInput } from '../schemas/matchSettings';
 import { useContactMatchSettings, useUpdateContactMatchSettings } from '../api/useContactMatchSettings';
 
-// 5.D: per-tenant duplicate-match threshold, range 1-100, default 75.
+
 export function ContactMatchSettingsForm() {
     const { data, isPending: isLoading } = useContactMatchSettings();
     const updateSettings = useUpdateContactMatchSettings();

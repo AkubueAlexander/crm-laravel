@@ -35,11 +35,7 @@ class ContactImport extends Model
         'finished_at',
     ];
 
-    /**
-     * Mirror the column defaults. Postgres defaults are not reflected on the in-memory model
-     * after insert, so without these a freshly created import serialized null counters and the
-     * client rejected the 202 response even though the job had been queued.
-     */
+
     protected $attributes = [
         'status' => self::STATUS_PENDING,
         'total_rows' => 0,

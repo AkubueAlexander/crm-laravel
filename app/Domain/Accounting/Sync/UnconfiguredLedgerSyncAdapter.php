@@ -4,7 +4,7 @@ namespace App\Domain\Accounting\Sync;
 
 use RuntimeException;
 
-/** 12.2: placeholder for a provider with no real integration yet. Every push fails with a clear message. */
+
 final class UnconfiguredLedgerSyncAdapter implements LedgerSyncAdapter
 {
     public function __construct(private readonly string $label)

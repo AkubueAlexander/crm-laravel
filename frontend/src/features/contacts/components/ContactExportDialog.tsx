@@ -32,7 +32,7 @@ export function ContactExportDialog({ exportId, query, onStarted, onReset, onClo
     const { data, isError } = useContactExport(exportId);
     const download = useDownloadContactExport();
 
-    // RHF + Zod (8.3). The server re-validates everything (14.2).
+
     const form = useForm<ContactExportFormInput>({
         resolver: zodResolver(contactExportFormSchema),
         defaultValues: { format: 'csv' },

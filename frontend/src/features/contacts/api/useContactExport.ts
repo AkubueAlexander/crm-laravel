@@ -15,8 +15,7 @@ export function contactExportKey(tenantId: string | number | undefined, exportId
     return ['contacts', tenantId, 'export', exportId] as const;
 }
 
-// Kept current by useContactExportLive (Reverb). The slow interval is only a safety net
-// for a missed push while the export is still running; it stops as soon as it finishes.
+
 export function useContactExport(exportId: number | null) {
     const { tenant } = useTenant();
 
@@ -79,9 +78,7 @@ async function readErrorMessage(response: Response): Promise<string> {
     return 'The export could not be downloaded.';
 }
 
-// The signed link in the cache lives only ten minutes, so the export is re-read first to get a
-// fresh one. The file is fetched (not navigated to) so an expired or refused link shows a message
-// here instead of replacing the whole page with a JSON error.
+
 export function useDownloadContactExport() {
     const queryClient = useQueryClient();
     const { tenant } = useTenant();

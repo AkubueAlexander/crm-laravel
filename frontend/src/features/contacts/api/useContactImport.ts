@@ -3,13 +3,12 @@ import { apiClient } from '@/shared/lib/apiClient';
 import { useTenant } from '@/shared/hooks/useTenant';
 import { contactImportSchema, type ContactImport } from '../schemas/contactImport';
 
-// Tenant-namespaced (1.2) and under the 'contacts' prefix, so contact mutations
-// that invalidate ['contacts', tenantId] also refresh any open import.
+
 export function contactImportKey(tenantId: string | number | undefined, importId: number | null) {
     return ['contacts', tenantId, 'import', importId] as const;
 }
 
-// Kept current by useContactImportLive (Reverb), not by polling. Refetches on window focus.
+
 export function useContactImport(importId: number | null) {
     const { tenant } = useTenant();
 

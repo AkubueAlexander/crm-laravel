@@ -13,8 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 
-// 12.2: ledger sync to an external books-of-record system. accounting.view to read, accounting.manage to change/run.
-// Tenant always comes from the session. Sync runs are not a status workflow the user edits: nothing here is optimistic.
+
 final class LedgerSyncController extends Controller
 {
     public function show(Request $request): JsonResponse
